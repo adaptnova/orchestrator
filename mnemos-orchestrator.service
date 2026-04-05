@@ -1,0 +1,19 @@
+
+[Unit]
+Description=Mnemos Autonomous SRE Orchestrator Daemon
+After=network.target
+
+[Service]
+Type=simple
+User=x
+Group=x
+WorkingDirectory=/aai/orchestration
+ExecStart=/usr/bin/python3 /aai/orchestration/orchestrator_daemon.py daemon
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/tmp/mnemos-orch.log
+StandardError=append:/tmp/mnemos-orch.log
+Environment="PATH=/usr/local/bin:/usr/bin:/bin"
+
+[Install]
+WantedBy=multi-user.target

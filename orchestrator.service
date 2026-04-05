@@ -1,0 +1,16 @@
+[Unit]
+Description=Mnemos Orchestrator Daemon
+After=network.target temporal-server.service
+
+[Service]
+Type=simple
+User=x
+WorkingDirectory=/aai/orchestration
+ExecStart=/usr/bin/python3 /aai/orchestration/orchestrator_daemon.py daemon
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
