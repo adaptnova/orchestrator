@@ -18,6 +18,8 @@ from temporalio.worker import Worker
 from activities.base_activities import HeartbeatActivity, LLMActivity
 from workflows.research.bleeding_edge import ResearchWorkflow
 
+import utils.transport
+import utils.session
 async def run_worker(task_queue="mnemos-orchestration-001"):
     """Start the orchestrator worker."""
     print(f"⚡ Mnemos Orchestrator starting on queue: {task_queue}")
