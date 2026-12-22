@@ -1,0 +1,7 @@
+name: grw2entry
+on:
+  workflow_dispatch:
+jobs:
+  call:
+    uses: ./.github/workflows/grw2_reuse.yml
+    secrets: inherit
