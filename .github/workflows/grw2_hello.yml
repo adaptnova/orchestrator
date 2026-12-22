@@ -1,0 +1,8 @@
+name: grw2hello
+on:
+  workflow_dispatch:
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo GRW2-HELLO-OK; id; uname -a
